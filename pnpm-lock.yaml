@@ -197,8 +197,8 @@ importers:
         specifier: 4.2.0
         version: 4.2.0(effect@4.2.0)
       '@effect/tsgo':
-        specifier: 0.74.3
-        version: 0.74.3
+        specifier: 0.74.4
+        version: 0.74.4
       '@effect/vitest':
         specifier: 4.2.0
         version: 4.2.0(effect@4.2.0)(vitest@5.1.2(@types/node@26.6.11)(vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1)))
@@ -404,43 +404,43 @@ packages:
     peerDependencies:
       effect: ^4.2.0
 
-  '@effect/tsgo-darwin-arm64@0.74.3':
-    resolution: {integrity: sha512-MKJ7fqUyJQxT/Nc8cBm8wPGUGobwf0b0+tf/0MyATDEPIkNXZw5nwDuEXwQEOp03rLpk6ADUkYF+8MpgFrdjxA==}
+  '@effect/tsgo-darwin-arm64@0.74.4':
+    resolution: {integrity: sha512-oQ4Y8v+LuJuEg0FcYqyIPgQpWRX4a/IwWn7Qzc6ZsHysGpbyu/X0q4RRAnSEee6Ayys+Vq5/YrW9xqzyJ/fZOg==}
     cpu: [arm64]
     os: [darwin]
 
-  '@effect/tsgo-darwin-x64@0.74.3':
-    resolution: {integrity: sha512-z5bSFlUjmLTPl0KgJil2Xv5UDyXPq7b5tmEszJyXvirnIR/gh0DiuhEjmfZFil528A2s4AGLEd6gpwA/EEIwlw==}
+  '@effect/tsgo-darwin-x64@0.74.4':
+    resolution: {integrity: sha512-eiBrnrnNdhNgnbOvGUJVw2jF6eooMEXNQ82E9tmDnXXIBOrU8eOlaE6motKGj25OmjvWCKu2kE5Hs7P5FJym/Q==}
     cpu: [x64]
     os: [darwin]
 
-  '@effect/tsgo-linux-arm64@0.74.3':
-    resolution: {integrity: sha512-tWOowCDuTxlpubfYy2ReBoKtLGXuC6HR9RyDg24ziMekOK1h8BnDB4QwqJgikPSK5Vb8J8LU9y8D1F4jvU7aaQ==}
+  '@effect/tsgo-linux-arm64@0.74.4':
+    resolution: {integrity: sha512-RrYJ5zquWqjj9QTTPvFPVjcMbBJwmFfkyqbFmDHNHjpZVNUhZZyUeyLFu29nlszHHU6gr43i5P+0GIKPoHEHaA==}
     cpu: [arm64]
     os: [linux]
 
-  '@effect/tsgo-linux-arm@0.74.3':
-    resolution: {integrity: sha512-i86ZUBDpHeflFV2tdJGQu9+ezQAMrfdRfHJQefQ1spR/VQxvb3FOOqovjNnhnS8dqwLx6dajyQC7BjSWsDPYkw==}
+  '@effect/tsgo-linux-arm@0.74.4':
+    resolution: {integrity: sha512-U8t2ZhEbkoO1dlUqgzxcuD7g9sc1jvVwLAfo8Xzt1io+I7jR+2zaDRuMT0if2KJG1xTsRs0E2QbpY9Kzl1qE9w==}
     cpu: [arm]
     os: [linux]
 
-  '@effect/tsgo-linux-x64@0.74.3':
-    resolution: {integrity: sha512-dwEfioTSIxe3BYrfcJFMJ2yZmhd5p2jMOd9ER3RAqWXG+syClXOTQOdrY12/bCihBgejgj7QBgmNhSztbAB55Q==}
+  '@effect/tsgo-linux-x64@0.74.4':
+    resolution: {integrity: sha512-Gpl2Lnx6TSdcZXPkgFLQW7TQd66tzLf8AEBMS/H/uA6YIxSWFRFYpQnDAhhcxaTLkLY478T+ZBC+c5ULhXiHVw==}
     cpu: [x64]
     os: [linux]
 
-  '@effect/tsgo-win32-arm64@0.74.3':
-    resolution: {integrity: sha512-uYAg1zXTYItknhWPGF9jsuphXzI7ohIWkh7WMTIyzmzS0+jNF6C6kMBRMeWUlSf6tWvk0OcgKW/1A78OnfQELw==}
+  '@effect/tsgo-win32-arm64@0.74.4':
+    resolution: {integrity: sha512-Owm1ISwB5qx7qitzXcuMOuoOgUGsYfzTiuK+eS0Z3OCRmdW/YICKYdF7CDmh4RzA3kjYuaf1xK2gnepdOKWTzg==}
     cpu: [arm64]
     os: [win32]
 
-  '@effect/tsgo-win32-x64@0.74.3':
-    resolution: {integrity: sha512-iwZzR0+TN4oETzKQQNNKBbKo9/bE2Lz6orMHgRF3c7EhSw0HnhgEXO21/TzeFDK6CUL5+4Vzx9chfvXOi5ERqg==}
+  '@effect/tsgo-win32-x64@0.74.4':
+    resolution: {integrity: sha512-tvHVEwAV73h2w3DcRx6J3Lov40NZ5Vv1azeebU8jIVCa0mf/yO2w7PdSDr5Wv6biWsmZfkXiu7z5QKEY1mY6uA==}
     cpu: [x64]
     os: [win32]
 
-  '@effect/tsgo@0.74.3':
-    resolution: {integrity: sha512-DU3lRVLPhtbmXHf8tbnnv41wmCVeqQ8WxGt/cygqZG3pqAQ0/C1OT/t4h3A7JqrqFNLqfS7ADN7PGiN1B7yBuw==}
+  '@effect/tsgo@0.74.4':
+    resolution: {integrity: sha512-9z1FnAE+opu3XRHOF0f79/4ajdUTdXGimOfKS18YJnEMfXngykp5tZpBkS3T4JcDIO8Jt0ouoZ4ZFlbuLrlqog==}
     hasBin: true
 
   '@effect/vitest@4.2.0':
@@ -2064,36 +2064,36 @@ snapshots:
     dependencies:
       effect: 4.2.0
 
-  '@effect/tsgo-darwin-arm64@0.74.3':
+  '@effect/tsgo-darwin-arm64@0.74.4':
     optional: true
 
-  '@effect/tsgo-darwin-x64@0.74.3':
+  '@effect/tsgo-darwin-x64@0.74.4':
     optional: true
 
-  '@effect/tsgo-linux-arm64@0.74.3':
+  '@effect/tsgo-linux-arm64@0.74.4':
     optional: true
 
-  '@effect/tsgo-linux-arm@0.74.3':
+  '@effect/tsgo-linux-arm@0.74.4':
     optional: true
 
-  '@effect/tsgo-linux-x64@0.74.3':
+  '@effect/tsgo-linux-x64@0.74.4':
     optional: true
 
-  '@effect/tsgo-win32-arm64@0.74.3':
+  '@effect/tsgo-win32-arm64@0.74.4':
     optional: true
 
-  '@effect/tsgo-win32-x64@0.74.3':
+  '@effect/tsgo-win32-x64@0.74.4':
     optional: true
 
-  '@effect/tsgo@0.74.3':
+  '@effect/tsgo@0.74.4':
     optionalDependencies:
-      '@effect/tsgo-darwin-arm64': 0.74.3
-      '@effect/tsgo-darwin-x64': 0.74.3
-      '@effect/tsgo-linux-arm': 0.74.3
-      '@effect/tsgo-linux-arm64': 0.74.3
-      '@effect/tsgo-linux-x64': 0.74.3
-      '@effect/tsgo-win32-arm64': 0.74.3
-      '@effect/tsgo-win32-x64': 0.74.3
+      '@effect/tsgo-darwin-arm64': 0.74.4
+      '@effect/tsgo-darwin-x64': 0.74.4
+      '@effect/tsgo-linux-arm': 0.74.4
+      '@effect/tsgo-linux-arm64': 0.74.4
+      '@effect/tsgo-linux-x64': 0.74.4
+      '@effect/tsgo-win32-arm64': 0.74.4
+      '@effect/tsgo-win32-x64': 0.74.4
 
   '@effect/vitest@4.2.0(effect@4.2.0)(vitest@5.1.2(@types/node@26.6.11)(vite@8.3.8(@types/node@26.6.11)(yaml@2.9.1)))':
     dependencies:

@@ -62,7 +62,7 @@
     "@effect/sql-pg": "4.2.0",
     "@effect/sql-sqlite-bun": "4.2.0",
     "@effect/sql-sqlite-node": "4.2.0",
-    "@effect/tsgo": "0.74.3",
+    "@effect/tsgo": "0.74.4",
     "@effect/vitest": "4.2.0",
     "@testcontainers/mysql": "12.2.2",
     "@testcontainers/postgresql": "12.2.2",
