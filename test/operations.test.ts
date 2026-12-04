@@ -3,10 +3,11 @@
  * refusing a row that a concurrent request has just changed. The first call holds its row lock
  * in a transaction while the second one waits on it.
  */
+import { isUniqueViolation } from '@better-auth/core/db/internal'
 import { describe, expect } from '@effect/vitest'
 import type { BetterAuthOptions } from 'better-auth'
 import { DateTime, Deferred, Effect, Fiber } from 'effect'
-import { SqlClient } from 'effect/sql'
+import { SqlClient, SqlError } from 'effect/sql'
 import { make, run } from '../src/adapter'
 import { type Database, mysqlDatabase, postgresDatabase, resetSchema, sqliteDatabase, withDatabase } from './harness'
 
@@ -24,6 +25,13 @@ const counterOptions: BetterAuthOptions = {
 
 /** Ids come from the database: on MySQL, from a default that isn't AUTO_INCREMENT. */
 const databaseIdOptions: BetterAuthOptions = { ...counterOptions, advanced: { database: { generateId: false } } }
+
+/** Verification values under one id, as better-auth 1.7.28+ derives it from the identifier. */
+const conflicting = Effect.map(DateTime.now, (now) => (value: string) => ({
+  model: 'verification',
+  data: { id: 'taken', identifier: 'taken', value, expiresAt: DateTime.toDateUtc(now) },
+  forceAllowId: true,
+}))
 
 /** Runs `first` in a transaction held open while `second` runs, and returns what `second` got. */
 const whileLocked = <A, B>(first: () => Promise<A>, second: () => Promise<B>) =>
@@ -143,6 +151,43 @@ describe.each(databases)('operations (%s)', (name, database) => {
         )
         expect(created.lastRequest).toBe(1_700_000_000_000)
         expect(found?.lastRequest).toBe(1_700_000_000_000)
+      }),
+    )
+
+    it.effect('fails a conflicting create as a unique violation that better-auth recognizes', () =>
+      Effect.gen(function* () {
+        yield* resetSchema(options)
+        const adapter = (yield* make())(options)
+        const verification = yield* conflicting
+        yield* Effect.promise(() => adapter.create(verification('first')))
+        const { cause } = yield* Effect.flip(run(() => adapter.create(verification('second'))))
+        expect(isUniqueViolation(cause)).toBe(true)
+        expect(SqlError.isSqlError(cause)).toBe(true)
+      }),
+    )
+
+    // The organization plugin reads a team member back after its insert loses a race, in its own transaction.
+    it.effect("goes on in better-auth's transaction after a conflicting create", () =>
+      Effect.gen(function* () {
+        yield* resetSchema(options)
+        const adapter = (yield* make())(options)
+        const verification = yield* conflicting
+        yield* Effect.promise(() => adapter.create(verification('first')))
+        const stored = yield* Effect.promise(() =>
+          adapter.transaction((trx) =>
+            trx.create(verification('second')).then(
+              () => undefined,
+              () =>
+                trx
+                  .findOne<{ readonly value: string }>({
+                    model: 'verification',
+                    where: [{ field: 'id', value: 'taken' }],
+                  })
+                  .then((row) => row?.value),
+            ),
+          ),
+        )
+        expect(stored).toBe('first')
       }),
     )
   })

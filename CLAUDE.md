@@ -27,7 +27,7 @@ To run a single file: `pnpm vitest run src/where.test.ts` or `pnpm vitest run te
   - `sqlite.test.ts`, `postgres.test.ts`, `mysql.test.ts` run every official `@better-auth/test-utils` suite through `runOfficialSuites` (`test/suites.ts`).
   - `sqlite-snake-case.test.ts` runs them again with the client's name transforms (`camelToSnake` / `snakeToCamel`).
   - `bun-smoke.ts` (not a Vitest file) calls every adapter method once and checks the transaction bridge and `AuthCallError` under Bun with `@effect/sql-sqlite-bun`. It imports from `src/`, not the harness, whose Node drivers Bun may not load.
-  - `schema.test.ts` checks the generated DDL, `issue-4.test.ts` the app-transaction bridge on all three databases, `operations.test.ts` the guards of `incrementOne`/`consumeOne` under concurrent writes and bigint results, `pool.test.ts` that auth shares the app's PostgreSQL pool, `values.test.ts` binary columns and trailing spaces, and `qualified-names.test.ts` model names such as `auth.user` (MySQL connects as root, via the harness option `root`, to create a database).
+  - `schema.test.ts` checks the generated DDL, `issue-4.test.ts` the app-transaction bridge on all three databases, `operations.test.ts` the guards of `incrementOne`/`consumeOne` under concurrent writes, bigint results and conflicting creates, `pool.test.ts` that auth shares the app's PostgreSQL pool, `values.test.ts` binary columns and trailing spaces, and `qualified-names.test.ts` model names such as `auth.user` (MySQL connects as root, via the harness option `root`, to create a database).
 - Tests are written with `@effect/vitest`.
   - Test bodies are effects: `it.effect(name, () => Effect.gen(...))`.
   - Shared services come from `layer(...)` blocks. In `src/`, use `buildPerTest: true` when each test needs a fresh SQLite.
@@ -126,5 +126,10 @@ To run a single file: `pnpm vitest run src/where.test.ts` or `pnpm vitest run te
 - Drivers of one dialect shape raw results differently, and `@effect/sql-sqlite-bun`'s `.raw` returns rows with no count. So `updateMany`/`deleteMany` count in SQL (`writtenRows` in `src/operations.ts`): `RETURNING 1` on SQLite, a CTE with `COUNT(*)` on PostgreSQL, mysql2's `affectedRows` on MySQL.
 - `incrementOne` compiles to `COALESCE(col, 0) + n`. better-auth's own fallback treats a NULL counter as 0, and two-factor relies on that.
 - `make()` drops `sql.transactionService` and `Tracer.ParentSpan` from the context it keeps. A transaction or span open around it has ended by the time queries run.
+- A failed statement aborts a PostgreSQL transaction (25P02 afterwards), yet better-auth carries on after a unique violation on `create`. Since 1.7.28 it reads verification values back (their ids derive from the identifier), and the organization plugin reads team members back inside its own transaction.
+  - So PG inserts are `ON CONFLICT DO NOTHING RETURNING *` (`pgReturning` in `src/operations.ts`). No row back fails with a `SqlError`/`UniqueViolation` the adapter builds, with SQLSTATE 23505 in its cause, which is what better-auth's `isUniqueViolation` looks for.
+  - Savepoints were rejected: they cost two extra round trips per insert.
+  - PostgreSQL rejects `ON CONFLICT` on a table with a `DEFERRABLE` unique constraint.
+  - effect classifies only `SQLITE_CONSTRAINT_UNIQUE` as `UniqueViolation`, so a duplicate primary key on SQLite is a `ConstraintError`. better-auth recognizes both.
 - `in`/`not_in` give null list elements their own `IS [NOT] NULL` clause. SQL's `NOT IN (…, NULL)` matches nothing.
 - `delete` with an empty `where` deletes nothing. `deleteMany` with an empty `where` clears the table, as the official suites require.
