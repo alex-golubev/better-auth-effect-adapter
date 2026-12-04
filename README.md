@@ -164,6 +164,7 @@ How `run` and `bind` behave:
 
 - **Context.** `run` hands the current Effect context, including an open transaction, to the adapter through `AsyncLocalStorage`. Outside a transaction, it simply runs on the current context.
 - **Nested transactions.** Better Auth's own transactions, such as the one in sign-up, become savepoints inside yours.
+- **Conflicting inserts.** An auth insert that conflicts with a stored row doesn't abort your PostgreSQL transaction. See [PostgreSQL](#postgresql).
 - **Errors.** They fail with `AuthCallError`, whose `cause` is the original rejection, such as Better Auth's `APIError`. Catch it with `Effect.catchTag('AuthCallError', …)`.
 - **Other databases.** The caller's context is only used when it holds the adapter's own `SqlClient`. A call made from the context of a different database still goes to the adapter's database.
 
@@ -219,7 +220,7 @@ With driver transforms:
 
 ## Errors
 
-- **Database errors** reach Better Auth, and your code, unchanged: as `SqlError` from `effect/sql`, classified by `reason`.
+- **Database errors** reach Better Auth, and your code, unchanged: as `SqlError` from `effect/sql`, classified by `reason`. The one exception is a conflicting insert on PostgreSQL, which the adapter reports itself (see [PostgreSQL](#postgresql)).
 
   ```ts
   import { SqlError } from 'effect/sql'
@@ -254,6 +255,8 @@ Queries per call, as measured with this adapter:
 
 - **Ids.** uuid ids come from the database (`gen_random_uuid()`), and serial ids are identity columns.
 - **`bigint` columns** come back as JS numbers, like Better Auth's other number fields. Values above `Number.MAX_SAFE_INTEGER` lose precision.
+- **Inserts use `ON CONFLICT DO NOTHING`.** Better Auth goes on after an insert that conflicts with a stored row. For example, it reads back a verification value that a concurrent request stored first. A failed statement aborts a PostgreSQL transaction, yours or Better Auth's own, so the adapter doesn't let the insert fail. It reports the conflict itself, as a `SqlError` with a `UniqueViolation` reason whose `constraint` is `unknown`.
+- **No `DEFERRABLE` unique constraints on auth tables.** PostgreSQL rejects `ON CONFLICT` on a table that has one, so every insert into it would fail. The generated schema has none.
 - **Schema changes on a running app.** `@effect/sql-pg` caches prepared statements per connection. If a migration changes a column's type while the app is running, cached statements fail, for example with `operator does not exist: uuid = text`. Restart the app, or recreate the pool, after such migrations.
 
 ### MySQL

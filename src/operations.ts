@@ -1,5 +1,5 @@
 import { Array, Effect, Option, Predicate, pipe, Record } from 'effect'
-import type { SqlClient, SqlError, Statement } from 'effect/sql'
+import { type SqlClient, SqlError, type Statement } from 'effect/sql'
 import type { Dialect } from './dialect'
 import { adapterError, type EffectSqlAdapterError } from './errors'
 
@@ -266,9 +266,35 @@ const mysqlReturning: Returning = {
     ),
 }
 
+/** Shaped like `@effect/sql-pg`'s own, so better-auth's `isUniqueViolation` finds SQLSTATE 23505 in the cause. */
+const uniqueViolation = (table: string): SqlError.SqlError => {
+  const message = `duplicate key value violates a unique constraint of "${table}"`
+  return new SqlError.SqlError({
+    reason: new SqlError.UniqueViolation({
+      cause: { code: '23505', message, table },
+      message,
+      operation: 'query',
+      constraint: 'unknown',
+    }),
+  })
+}
+
+/**
+ * A failed statement aborts a PostgreSQL transaction (25P02 afterwards), yet better-auth goes on after
+ * a conflicting insert: it reads the stored verification or team member back. `ON CONFLICT DO NOTHING`
+ * keeps the transaction usable, and the conflict still fails as a unique violation.
+ */
+const pgReturning: Returning = {
+  ...nativeReturning,
+  insert: (sql, table, data) =>
+    Effect.flatMap(sql<Row>`INSERT INTO ${sql(table)} ${sql.insert(data)} ON CONFLICT DO NOTHING RETURNING *`, (rows) =>
+      Effect.mapError(Effect.fromOption(Array.head(rows)), () => uniqueViolation(table)),
+    ),
+}
+
 const returning: Record<Dialect, Returning> = {
   sqlite: nativeReturning,
-  pg: nativeReturning,
+  pg: pgReturning,
   mysql: mysqlReturning,
 }
 

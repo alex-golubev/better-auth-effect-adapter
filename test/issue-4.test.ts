@@ -116,6 +116,40 @@ describe.each(databases)('issue #4: auth calls inside an app transaction (%s)', 
       }),
     )
 
+    // better-auth 1.7.28+ derives a verification id from its identifier; when a concurrent request
+    // stored it first, the insert fails and better-auth reads that row back.
+    it.effect('keeps the app transaction usable after a failed auth insert', () =>
+      Effect.gen(function* () {
+        yield* resetSchema(authOptions)
+        const auth = yield* Auth
+        const { adapter } = yield* Effect.promise(() => auth.$context)
+        const expiresAt = DateTime.toDateUtc(yield* DateTime.now)
+        const insert = (value: string) =>
+          run(() =>
+            adapter.create({
+              model: 'verification',
+              data: { id: 'taken', identifier: 'taken', value, expiresAt },
+              forceAllowId: true,
+            }),
+          )
+        const exit = yield* inAppTransaction(
+          Effect.gen(function* () {
+            yield* insert('first')
+            yield* Effect.flip(insert('second'))
+            const stored = yield* run(() =>
+              adapter.findOne<{ readonly value: string }>({
+                model: 'verification',
+                where: [{ field: 'id', value: 'taken' }],
+              }),
+            )
+            return stored?.value
+          }),
+        )
+        expect(exit).toEqual(Exit.succeed('first'))
+        expect(yield* rowsIn('verification', { column: 'id', value: 'taken' })).toBe(1)
+      }),
+    )
+
     it.effect('ignores a bridged context backed by another SqlClient', () =>
       Effect.gen(function* () {
         yield* resetSchema(authOptions)
