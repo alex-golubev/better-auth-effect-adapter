@@ -228,6 +228,8 @@ With driver transforms:
   const isDuplicate = (error: unknown) => SqlError.isSqlError(error) && error.reason._tag === 'UniqueViolation'
   ```
 
+  On SQLite, effect classifies a duplicate primary key, such as an `id`, as `ConstraintError`. Only a duplicate in another unique column is a `UniqueViolation` there.
+
 - **`EffectSqlAdapterError`** is for the adapter's own failures:
   - an unsupported dialect (`make` and `fromContext` reject MSSQL and ClickHouse);
   - an unknown field in `select` or `sortBy`;

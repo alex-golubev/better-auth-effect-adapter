@@ -6,6 +6,10 @@
 
 - **PostgreSQL: a conflicting auth insert broke the transaction around it.** Better Auth goes on after an insert that conflicts with a stored row. Since 1.7.28, it reads back a verification value (email OTP, phone number) that a concurrent request stored first. The organization plugin reads back a team member that a concurrent request added, inside its own transaction. On PostgreSQL the failed insert aborted that transaction, yours or Better Auth's, so the next query failed with `current transaction is aborted` (25P02). Inserts now use `ON CONFLICT DO NOTHING`, and the adapter reports a conflict itself: a `SqlError` with a `UniqueViolation` reason, whose `constraint` is `unknown`. PostgreSQL rejects these inserts on a table with a `DEFERRABLE` unique constraint. The generated schema has none.
 
+### Documentation
+
+- **Duplicates on SQLite.** The README's `UniqueViolation` example missed a duplicate primary key on SQLite, which effect classifies as `ConstraintError`. The README now says so.
+
 ## 1.0.1 (2026-11-18)
 
 ### Fixes
