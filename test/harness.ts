@@ -99,8 +99,13 @@ export const postgresDatabase = ({ maxConnections, preparedStatements = true }: 
     ),
   )
 
-/** mysql2 uses local time for `Date` by default; `MysqlClient` ignores `poolConfig` next to a `url`. */
-const utcMysqlUrl = (uri: string): string => `${uri}${new URL(uri).search === '' ? '?' : '&'}timezone=Z`
+/**
+ * `MysqlClient` ignores `poolConfig` next to a `url`, so options go into the URL. mysql2 uses local time for
+ * `Date` by default. Since 3.26 it won't fetch the RSA key `caching_sha2_password` needs over a connection
+ * without TLS, which the container's is.
+ */
+const testMysqlUrl = (uri: string): string =>
+  `${uri}${new URL(uri).search === '' ? '?' : '&'}timezone=Z&allowPublicKeyRetrieval=true`
 
 export const mysqlDatabase = ({
   maxConnections,
@@ -112,7 +117,7 @@ export const mysqlDatabase = ({
       container(() => new MySqlContainer('mysql:8.4').start()),
       (started) =>
         MysqlClient.layer({
-          url: Redacted.make(utcMysqlUrl(started.getConnectionUri(root))),
+          url: Redacted.make(testMysqlUrl(started.getConnectionUri(root))),
           disablePreparedStatements: !preparedStatements,
           maxConnections,
         }),
