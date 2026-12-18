@@ -1,6 +1,6 @@
 {
   "name": "better-auth-effect",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Better Auth database adapter for Effect SQL (effect/sql)",
   "author": "Alex Golubev",
   "license": "MIT",
