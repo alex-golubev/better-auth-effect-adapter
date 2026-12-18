@@ -6,7 +6,7 @@
 import { isUniqueViolation } from '@better-auth/core/db/internal'
 import { describe, expect } from '@effect/vitest'
 import type { BetterAuthOptions } from 'better-auth'
-import { DateTime, Deferred, Effect, Fiber } from 'effect'
+import { Array, DateTime, Deferred, Effect, Fiber } from 'effect'
 import { SqlClient, SqlError } from 'effect/sql'
 import { make, run } from '../src/adapter'
 import { type Database, mysqlDatabase, postgresDatabase, resetSchema, sqliteDatabase, withDatabase } from './harness'
@@ -188,6 +188,69 @@ describe.each(databases)('operations (%s)', (name, database) => {
           ),
         )
         expect(stored).toBe('first')
+      }),
+    )
+
+    // The official suites run without prepared statements, where mysql2 inlines LIMIT and OFFSET itself.
+    it.effect('reads pages through LIMIT and OFFSET parameters', () =>
+      Effect.gen(function* () {
+        yield* resetSchema(options)
+        const adapter = (yield* make())(options)
+        yield* Effect.forEach(['a', 'b', 'c', 'd', 'e'], (key) =>
+          Effect.promise(() => adapter.create({ model: 'rateLimit', data: { key, count: 1, lastRequest: 1 } })),
+        )
+        const pages = yield* Effect.forEach(
+          [
+            [2, 0],
+            [2, 1],
+            [3, 3],
+          ] as const,
+          ([limit, offset]) =>
+            Effect.promise(() =>
+              adapter.findMany<{ readonly key: string }>({
+                model: 'rateLimit',
+                sortBy: { field: 'key', direction: 'asc' },
+                limit,
+                offset,
+              }),
+            ),
+        )
+        expect(
+          Array.map(
+            pages,
+            Array.map((row) => row.key),
+          ),
+        ).toEqual([
+          ['a', 'b'],
+          ['b', 'c'],
+          ['d', 'e'],
+        ])
+      }),
+    )
+
+    // A transaction holds one connection, whose session counter sees every statement mysql2 prepares on it.
+    it.effect.runIf(name === 'mysql')('prepares one statement for all pages', () =>
+      Effect.gen(function* () {
+        yield* resetSchema(options)
+        const sql = yield* SqlClient.SqlClient
+        const adapter = (yield* make())(options)
+        const page = (offset: number) =>
+          run(() =>
+            adapter.findMany({ model: 'rateLimit', sortBy: { field: 'key', direction: 'asc' }, limit: 10, offset }),
+          )
+        const prepared = sql<{ readonly Value: string }>`SHOW SESSION STATUS LIKE 'Com_stmt_prepare'`.pipe(
+          Effect.flatMap((rows) => Effect.fromOption(Array.head(rows))),
+          Effect.map(({ Value }) => Number(Value)),
+        )
+        const [first, last] = yield* sql.withTransaction(
+          Effect.gen(function* () {
+            yield* page(0)
+            const first = yield* prepared
+            yield* Effect.forEach([10, 20, 30], page)
+            return [first, yield* prepared] as const
+          }),
+        )
+        expect(last).toBe(first)
       }),
     )
   })

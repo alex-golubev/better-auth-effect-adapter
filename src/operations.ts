@@ -54,28 +54,20 @@ const nonNegativeInteger = (name: string, value: number): Effect.Effect<number, 
   )
 
 /**
- * mysql2 can't bind LIMIT/OFFSET, so MySQL gets validated literals. Elsewhere they stay parameters:
- * a literal per page would make each page a new prepared statement.
+ * LIMIT and OFFSET are parameters, so all pages share one prepared statement. mysql2 binds them since 3.24,
+ * which every `@effect/sql-mysql2` 4 requires: it takes the integer type MySQL reports for the placeholder.
  */
-const pageNumber: Record<Dialect, (sql: SqlClient.SqlClient, n: number) => Fragment> = {
-  sqlite: (sql, n) => sql`${n}`,
-  pg: (sql, n) => sql`${n}`,
-  mysql: (sql, n) => sql.literal(String(n)),
-}
-
 const pageSql = (
   sql: SqlClient.SqlClient,
-  dialect: Dialect,
   { sort, limit, offset }: Page,
 ): Effect.Effect<Fragment, EffectSqlAdapterError> =>
   Effect.gen(function* () {
     const rows = yield* nonNegativeInteger('limit', limit)
     const skip = yield* Option.match(offset, {
       onNone: () => Effect.succeed(empty(sql)),
-      onSome: (n) =>
-        Effect.map(nonNegativeInteger('offset', n), (valid) => sql`OFFSET ${pageNumber[dialect](sql, valid)}`),
+      onSome: (n) => Effect.map(nonNegativeInteger('offset', n), (valid) => sql`OFFSET ${valid}`),
     })
-    return sql`${orderBySql(sql, sort)} LIMIT ${pageNumber[dialect](sql, rows)} ${skip}`
+    return sql`${orderBySql(sql, sort)} LIMIT ${rows} ${skip}`
   })
 
 /** `.raw` skips `transformQueryNames`, so compile first. */
@@ -309,12 +301,11 @@ export const findOne = (sql: SqlClient.SqlClient, { table, columns, where }: Rea
 
 export const findMany = (
   sql: SqlClient.SqlClient,
-  dialect: Dialect,
   { table, columns, where }: Read,
   page: Page,
 ): Operation<ReadonlyArray<Row>> =>
   Effect.flatMap(
-    pageSql(sql, dialect, page),
+    pageSql(sql, page),
     (paging) => sql<Row>`SELECT ${columnsSql(sql, columns)} FROM ${sql(table)} ${whereSql(sql, where)} ${paging}`,
   )
 

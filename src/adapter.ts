@@ -121,7 +121,6 @@ const createCustomAdapter =
             })
             const found = yield* Operations.findMany(
               sql,
-              dialect,
               { table: model, columns: names, where: condition(sql, where) },
               { sort, limit, offset: Option.fromUndefinedOr(offset) },
             )
