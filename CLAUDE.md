@@ -70,8 +70,8 @@ To run a single file: `pnpm vitest run src/where.test.ts` or `pnpm vitest run te
     - better-auth's Promise interface: run effects with `Effect.runPromiseWith`;
     - the synchronous `fromContext`: `Effect.runSync` on top of the Effect-based `make`.
 - `pnpm typecheck` enforces the rules of `@effect/tsgo`'s `effect-native` and `antipattern` presets as errors (`diagnosticSeverity` in `tsconfig.json`), in `src/` and `test/` alike:
-  - no `async` functions or `new Promise`;
-  - Effect's `Array`, `String` and `Record` instead of native methods (`.map`, `.join`, `.replace`, `Object.entries`, …);
+  - no `async` functions, `new Promise`, or `Promise.all`/`Promise.race` inside effects;
+  - Effect's `Array`, `String` and `Record` instead of native methods (`.map`, `.join`, `.replace`, `Object.entries`, …), and `Number` instead of hand-written numeric helpers (`Math.min`/`Math.max` clamps, sums, rounding, …);
   - `DateTime`/`Clock` instead of `new Date()`/`Date.now()`;
   - Schema instead of `JSON`;
   - no global `console`, `fetch`, `Math.random`, timers or `process.env`;
