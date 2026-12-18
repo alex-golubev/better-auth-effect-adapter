@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Performance
+
+- **MySQL pages share one prepared statement.** `LIMIT` and `OFFSET` are now parameters, as on PostgreSQL and SQLite. Before, each new `limit` and `offset` pair became another prepared statement on every pooled connection, which takes server memory and counts against `max_prepared_stmt_count`. mysql2 binds them since 3.24, which every `@effect/sql-mysql2` 4 requires.
+
 ## 1.0.2 (2026-12-04)
 
 ### Fixes
