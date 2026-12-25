@@ -195,23 +195,23 @@ importers:
         specifier: 2.6.11
         version: 2.6.11
       '@effect/sql-mysql2':
-        specifier: 4.2.1
-        version: 4.2.1(@types/node@26.6.12)(effect@4.2.1)
+        specifier: 4.2.2
+        version: 4.2.2(@types/node@26.6.12)(effect@4.2.2)
       '@effect/sql-pg':
-        specifier: 4.2.1
-        version: 4.2.1(effect@4.2.1)
+        specifier: 4.2.2
+        version: 4.2.2(effect@4.2.2)
       '@effect/sql-sqlite-bun':
-        specifier: 4.2.1
-        version: 4.2.1(effect@4.2.1)
+        specifier: 4.2.2
+        version: 4.2.2(effect@4.2.2)
       '@effect/sql-sqlite-node':
-        specifier: 4.2.1
-        version: 4.2.1(effect@4.2.1)
+        specifier: 4.2.2
+        version: 4.2.2(effect@4.2.2)
       '@effect/tsgo':
-        specifier: 0.78.0
-        version: 0.78.0
+        specifier: 0.79.0
+        version: 0.79.0
       '@effect/vitest':
-        specifier: 4.2.1
-        version: 4.2.1(effect@4.2.1)(vitest@5.1.2(@types/node@26.6.12)(vite@8.3.8(@types/node@26.6.12)(yaml@2.9.1)))
+        specifier: 4.2.2
+        version: 4.2.2(effect@4.2.2)(vitest@5.1.2(@types/node@26.6.12)(vite@8.3.8(@types/node@26.6.12)(yaml@2.9.1)))
       '@testcontainers/mysql':
         specifier: 12.2.3
         version: 12.2.3(bare-buffer@3.7.4)
@@ -225,8 +225,8 @@ importers:
         specifier: 1.7.30
         version: 1.7.30(mysql2@3.27.0(@types/node@26.6.12))(vitest@5.1.2(@types/node@26.6.12)(vite@8.3.8(@types/node@26.6.12)(yaml@2.9.1)))
       effect:
-        specifier: 4.2.1
-        version: 4.2.1
+        specifier: 4.2.2
+        version: 4.2.2
       tsdown:
         specifier: 0.23.10
         version: 0.23.10(typescript@7.0.2)
@@ -394,69 +394,69 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@effect/sql-mysql2@4.2.1':
-    resolution: {integrity: sha512-Hg+2HQtfd1C9HUsuptDY8Ump90M4LChTk5AfeC46yw5OlpICktOW43xTbhEIR8EsUdPikeBDM9PVNvSJng93aQ==}
+  '@effect/sql-mysql2@4.2.2':
+    resolution: {integrity: sha512-lpAGgtLtQP+ytChlJGo5WLYfQlLLAQ76DMdhPbZF5xpXlhYKlyBpVp9CrZ3FEgYPVZsYPB3c90ht/NLJ5jZJLA==}
     peerDependencies:
-      effect: ^4.2.1
+      effect: ^4.2.2
 
-  '@effect/sql-pg@4.2.1':
-    resolution: {integrity: sha512-C4WzGmF60i0oss4KAxw4XRgquLIx/dciz3DVFAxNluho0to5DXzfHLYXbvO00YNz/pngc3K89bTO8kmAFweV2w==}
+  '@effect/sql-pg@4.2.2':
+    resolution: {integrity: sha512-TV/WWBHvUZEfY9sPCDDi/+I08vxo9AVnK3eREOc5XC2AnWJT2SZ27X5A+AZnox2ZNvDqSqxDlGWskGIkv8zp4Q==}
     peerDependencies:
-      effect: ^4.2.1
+      effect: ^4.2.2
 
-  '@effect/sql-sqlite-bun@4.2.1':
-    resolution: {integrity: sha512-4IKmlWFNkes1Hz4yX3Rs2pPyH20hztyQWN/0jN2WOPScqEHmrWrbohxOC6EH33bckJ2utQQIiI60nwRF9yJElQ==}
+  '@effect/sql-sqlite-bun@4.2.2':
+    resolution: {integrity: sha512-4M5cKC+/SZCg8iXIaR2LFyxotdlbFFfE0iEhQw/PCi3JhhvEC2BjjOdd57Hh4dt7u6kJR5i4ZGP9TAmd0StN+g==}
     peerDependencies:
-      effect: ^4.2.1
+      effect: ^4.2.2
 
-  '@effect/sql-sqlite-node@4.2.1':
-    resolution: {integrity: sha512-0GB2+aieNykbrC2IDNURRm1elicgk7TVxXRK0kIB1c50RCrE7XaVUKtzisXFsBt5+GY92gqwx7f32h8eNjb/0Q==}
+  '@effect/sql-sqlite-node@4.2.2':
+    resolution: {integrity: sha512-lsYytaC/NWWtFsWT1qH6eFfMb4mqt9fpJJpdYRkhoX8+jz4vNKQHWYketAZyWoqt28E0gLB6owPuZvif5FklnA==}
     peerDependencies:
-      effect: ^4.2.1
+      effect: ^4.2.2
 
-  '@effect/tsgo-darwin-arm64@0.78.0':
-    resolution: {integrity: sha512-hsyULCq2S5DM6FGiEKFkqFBzHlLctmejfoI+BgSKIlUwkcWTx56E1J0wzxmD1SA9JfVYVeJh+LpM6UnBGUiU/A==}
+  '@effect/tsgo-darwin-arm64@0.79.0':
+    resolution: {integrity: sha512-8g36Kk9yACuKv4NX6+sZzjv3OdPRkmsE7WFkjZl6K3Y9Rh78AQ6QzoSto3qntpWM7502RbZ2aeGyy88e2ZOhZw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@effect/tsgo-darwin-x64@0.78.0':
-    resolution: {integrity: sha512-GN+iL/DV5Y9kWaVcV16SxgF+rR2ghxBbXN1vBetm8sulIx/9ES+rFaK/0Ot58IkYM1FRw7ySdlfACIL2/bGyQA==}
+  '@effect/tsgo-darwin-x64@0.79.0':
+    resolution: {integrity: sha512-DLoBI76Hk8+BK/V7rp+rAsx2p7HW5aQhTiWQK5eib73IYOzNjlNNlK/kQBSBXEtSr53nv7ObcUTuOpZIT7UuWg==}
     cpu: [x64]
     os: [darwin]
 
-  '@effect/tsgo-linux-arm64@0.78.0':
-    resolution: {integrity: sha512-+li742yJIryPvsPoo9my/RGmbB4eDmIzJVqbZVFTHdkuu4HFwxZEa43j/QpjG0m2PvwVQDkOB3VgZxJUDr+n1w==}
+  '@effect/tsgo-linux-arm64@0.79.0':
+    resolution: {integrity: sha512-m0bMIocyDvzofpUtHA27fIV9lz7vjKueb1MNU1PoQOf0Zvm4wdUhiAqo0wRsYMgLnZRwhySn+tEkpan3MzGZhg==}
     cpu: [arm64]
     os: [linux]
 
-  '@effect/tsgo-linux-arm@0.78.0':
-    resolution: {integrity: sha512-9QfBQJFfCb7EFDV+hk3ifW4MzTJA1chiu1eB2/fXTAx9fbpKo5SLW6pqRQyGBdelspqdlnU2B+olASBqVSaCHQ==}
+  '@effect/tsgo-linux-arm@0.79.0':
+    resolution: {integrity: sha512-a8KtJXcswIYpGLJUK4GvBkmXgZV9qDIvSyCSvzHpxCkuzjCEvUfZAVt8h/vQO9EXaHcPG/8/I9s5jz8PkTN+WQ==}
     cpu: [arm]
     os: [linux]
 
-  '@effect/tsgo-linux-x64@0.78.0':
-    resolution: {integrity: sha512-KUZuy8wkP7+dWmZDt352kS+OkBDXSvFFkA8LkzvyXZ+Gr1FW5CgmC4try+qlQqLE7gL+ALBIS/FLYMZO079x3g==}
+  '@effect/tsgo-linux-x64@0.79.0':
+    resolution: {integrity: sha512-gzbCDoTibVHeJwSwgigaK0rwcMnxG13l1o0detpJfZ+82rXRr1qZAPvvXrMJI6AruD2MUUX7YBRDxJ+Lo1JPPA==}
     cpu: [x64]
     os: [linux]
 
-  '@effect/tsgo-win32-arm64@0.78.0':
-    resolution: {integrity: sha512-Tx72eHZeZyUbb7VAWXBCAfjEWlWs/ElliUmAeCXFCzsh6GmbfNQyKmshAAD73lcy9JSLx4enf3RqIUWDP5LyFA==}
+  '@effect/tsgo-win32-arm64@0.79.0':
+    resolution: {integrity: sha512-ClfSLKFAHUxcx6QwrVxLXxN7BU+Yp9v+X0Enjps9PKHYOZDvVlKKAa2/Wtehlsj9xP95byIEZrc0TmRK+ldACg==}
     cpu: [arm64]
     os: [win32]
 
-  '@effect/tsgo-win32-x64@0.78.0':
-    resolution: {integrity: sha512-DHK6Howbhu+x6y8S6NA6mPah7bKCoNwfSoYVazQfLH/qwE8XGB6P4Xyupax8gR3MYjitM1+lkrGwtCW7cqJEzw==}
+  '@effect/tsgo-win32-x64@0.79.0':
+    resolution: {integrity: sha512-ks/2YurLlS4YiSizksaiqEcEoGzsBTMzubnfIFA0ezZZzEmltncgPRXdUU7mOOGRD3ohCcpKA86xkMaX+0qQDg==}
     cpu: [x64]
     os: [win32]
 
-  '@effect/tsgo@0.78.0':
-    resolution: {integrity: sha512-GuUyBmwZoyxvcdW7QRQWM0d1PJ4+UXQfwA3+E69J1TTP1MWS4/cfCD20B+i39l9J6wiDRX8JLOQJMQ2NmN1fug==}
+  '@effect/tsgo@0.79.0':
+    resolution: {integrity: sha512-+9FsYe09SKjfN1SGisNFQpmg8D2pR/n/hVpswrS0NSP8ehJMKMG215/JyBYFPGQsLyYjm48u4FPuY4m3IrnXcg==}
     hasBin: true
 
-  '@effect/vitest@4.2.1':
-    resolution: {integrity: sha512-7F/u/v1xbegPssiyTjGUzpFe2U0V/+jJ4I0KgPPjdc4HNHb35fDPJBWd57Ok8GdT2EDF9n8DIa6EHMcFCCFQfg==}
+  '@effect/vitest@4.2.2':
+    resolution: {integrity: sha512-AGtOutaOrjsVsRKEcx+1cn8Q+uySJNGrXS30QlHWEs0RpphJ7oWw6Z8KC0oB2frQk/Te0zwwSBBcr307nvYpzw==}
     peerDependencies:
-      effect: ^4.2.1
+      effect: ^4.2.2
       vitest: '>=5.0.0 <6.0.0'
 
   '@emnapi/core@2.0.0-beta.2':
@@ -1166,8 +1166,8 @@ packages:
     resolution: {integrity: sha512-avsq/xk4YPIrn0CgleX5bjT9Y8IT1p9PxrNQ++RBQ2WEyFfHCTDsT9kmyxz+H/axnjAwg8wJWEIuPGOUuNupiA==}
     engines: {node: '>= 14.17'}
 
-  effect@4.2.1:
-    resolution: {integrity: sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw==}
+  effect@4.2.2:
+    resolution: {integrity: sha512-iYBilUlMJY+NaRfUTB9XmljxG4Dm/q7NDTo6CP5qocYvB91+3XzcFtJnVxKHqU09HZ509TxPtQegXad6Uqnrpg==}
 
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
@@ -1845,59 +1845,59 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.11':
     optional: true
 
-  '@effect/sql-mysql2@4.2.1(@types/node@26.6.12)(effect@4.2.1)':
+  '@effect/sql-mysql2@4.2.2(@types/node@26.6.12)(effect@4.2.2)':
     dependencies:
-      effect: 4.2.1
+      effect: 4.2.2
       mysql2: 3.27.0(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@effect/sql-pg@4.2.1(effect@4.2.1)':
+  '@effect/sql-pg@4.2.2(effect@4.2.2)':
     dependencies:
-      effect: 4.2.1
+      effect: 4.2.2
 
-  '@effect/sql-sqlite-bun@4.2.1(effect@4.2.1)':
+  '@effect/sql-sqlite-bun@4.2.2(effect@4.2.2)':
     dependencies:
-      effect: 4.2.1
+      effect: 4.2.2
 
-  '@effect/sql-sqlite-node@4.2.1(effect@4.2.1)':
+  '@effect/sql-sqlite-node@4.2.2(effect@4.2.2)':
     dependencies:
-      effect: 4.2.1
+      effect: 4.2.2
 
-  '@effect/tsgo-darwin-arm64@0.78.0':
+  '@effect/tsgo-darwin-arm64@0.79.0':
     optional: true
 
-  '@effect/tsgo-darwin-x64@0.78.0':
+  '@effect/tsgo-darwin-x64@0.79.0':
     optional: true
 
-  '@effect/tsgo-linux-arm64@0.78.0':
+  '@effect/tsgo-linux-arm64@0.79.0':
     optional: true
 
-  '@effect/tsgo-linux-arm@0.78.0':
+  '@effect/tsgo-linux-arm@0.79.0':
     optional: true
 
-  '@effect/tsgo-linux-x64@0.78.0':
+  '@effect/tsgo-linux-x64@0.79.0':
     optional: true
 
-  '@effect/tsgo-win32-arm64@0.78.0':
+  '@effect/tsgo-win32-arm64@0.79.0':
     optional: true
 
-  '@effect/tsgo-win32-x64@0.78.0':
+  '@effect/tsgo-win32-x64@0.79.0':
     optional: true
 
-  '@effect/tsgo@0.78.0':
+  '@effect/tsgo@0.79.0':
     optionalDependencies:
-      '@effect/tsgo-darwin-arm64': 0.78.0
-      '@effect/tsgo-darwin-x64': 0.78.0
-      '@effect/tsgo-linux-arm': 0.78.0
-      '@effect/tsgo-linux-arm64': 0.78.0
-      '@effect/tsgo-linux-x64': 0.78.0
-      '@effect/tsgo-win32-arm64': 0.78.0
-      '@effect/tsgo-win32-x64': 0.78.0
+      '@effect/tsgo-darwin-arm64': 0.79.0
+      '@effect/tsgo-darwin-x64': 0.79.0
+      '@effect/tsgo-linux-arm': 0.79.0
+      '@effect/tsgo-linux-arm64': 0.79.0
+      '@effect/tsgo-linux-x64': 0.79.0
+      '@effect/tsgo-win32-arm64': 0.79.0
+      '@effect/tsgo-win32-x64': 0.79.0
 
-  '@effect/vitest@4.2.1(effect@4.2.1)(vitest@5.1.2(@types/node@26.6.12)(vite@8.3.8(@types/node@26.6.12)(yaml@2.9.1)))':
+  '@effect/vitest@4.2.2(effect@4.2.2)(vitest@5.1.2(@types/node@26.6.12)(vite@8.3.8(@types/node@26.6.12)(yaml@2.9.1)))':
     dependencies:
-      effect: 4.2.1
+      effect: 4.2.2
       vitest: 5.1.2(@types/node@26.6.12)(vite@8.3.8(@types/node@26.6.12)(yaml@2.9.1))
 
   '@emnapi/core@2.0.0-beta.2':
@@ -2405,7 +2405,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  effect@4.2.1: {}
+  effect@4.2.2: {}
 
   emoji-regex@8.0.0: {}
 
