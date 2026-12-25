@@ -55,8 +55,8 @@
     "url": "https://github.com/alex-golubev/better-auth-effect-adapter/issues"
   },
   "devDependencies": {
-    "@better-auth/core": "1.7.30",
-    "@better-auth/test-utils": "1.7.30",
+    "@better-auth/core": "1.7.32",
+    "@better-auth/test-utils": "1.7.32",
     "@biomejs/biome": "2.6.11",
     "@effect/sql-mysql2": "4.2.1",
     "@effect/sql-pg": "4.2.1",
@@ -67,7 +67,7 @@
     "@testcontainers/mysql": "12.2.3",
     "@testcontainers/postgresql": "12.2.3",
     "@types/node": "26.6.12",
-    "better-auth": "1.7.30",
+    "better-auth": "1.7.32",
     "effect": "4.2.1",
     "tsdown": "0.23.10",
     "typescript": "7.0.2",
