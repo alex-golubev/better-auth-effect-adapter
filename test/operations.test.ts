@@ -107,7 +107,6 @@ describe.each(databases)('operations (%s)', (name, database) => {
       }),
     )
 
-    // @effect/sql-pg decodes int8 as a JS BigInt.
     it.effect('incrementOne counts a NULL counter as 0', () =>
       Effect.gen(function* () {
         yield* resetSchema(counterOptions)
@@ -136,6 +135,7 @@ describe.each(databases)('operations (%s)', (name, database) => {
       }),
     )
 
+    // @effect/sql-pg decodes int8 as a JS BigInt.
     it.effect('returns bigint columns as numbers', () =>
       Effect.gen(function* () {
         yield* resetSchema(options)
