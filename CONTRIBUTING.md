@@ -2,7 +2,7 @@
 
 ## Setup
 
-You need Node.js 22 or later, pnpm 12 (`corepack enable`), and Docker for the integration tests.
+You need Node.js 22 or later, [pnpm](https://pnpm.io/installation) 12, and Docker for the integration tests. pnpm switches to the exact version pinned in `package.json` by itself.
 
 ```bash
 pnpm install   # also patches TypeScript with @effect/tsgo (the `prepare` script)

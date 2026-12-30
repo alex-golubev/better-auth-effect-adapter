@@ -2,9 +2,9 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Status: full rewrite in progress (branch `rewrite`)
+## Overview
 
-`better-auth-effect` is a [Better Auth](https://better-auth.com) database adapter for Effect SQL (`effect/sql`). Version 1.0 is being rewritten from scratch for **effect 4.1+** and **better-auth 1.7+**. The old 0.4.x code (effect 3, better-auth 1.5) lives on `main` only. Both libraries changed a lot, so verify APIs against the installed packages rather than memory.
+`better-auth-effect` is a [Better Auth](https://better-auth.com) database adapter for Effect SQL (`effect/sql`). Version 1.x is a rewrite for **effect 4.1+** and **better-auth 1.7+**. The old 0.4.x code (effect 3, better-auth 1.5) is only in the git history, up to the tag `v0.4.1`. Both libraries changed a lot, so verify APIs against the installed packages rather than memory.
 
 ## Commands
 
